@@ -5,6 +5,7 @@ const Pixels = @import("pixels").Pixels;
 const fps = 10;
 const screen_width = 800;
 const screen_height = 800;
+const TPixels = Pixels(screen_width, screen_height);
 
 pub fn main() !void {
     defer sdl.shutdown();
@@ -18,8 +19,7 @@ pub fn main() !void {
 
     var fps_capper = sdl.extras.FramerateCapper(f32){ .mode = .{ .limited = fps } };
 
-    var buffer = [_]u32{0} ** (screen_width * screen_height);
-    var pixels = Pixels.init(&buffer, screen_width, screen_height);
+    var pixels = TPixels{};
 
     pixels.clearBuffer(0x000000FF);
     pixels.triangle(400, 200, 200, 600, 600, 600, 0x000000FF);
@@ -35,7 +35,7 @@ pub fn main() !void {
             screen_width, 
             screen_height, 
             .array_abgr_32, 
-            @ptrCast(pixels.buffer)
+            @ptrCast(&pixels.buffer)
         );
         defer array_surface.deinit();
 
