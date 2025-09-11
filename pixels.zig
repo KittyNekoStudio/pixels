@@ -8,10 +8,6 @@ pub fn Pixels(comptime width: u32, comptime height: u32) type {
 
         const Self = @This();
 
-        pub fn init() Self {
-            return .{ .buffer = .{0} ** (width * height), .width = width, .height = height };
-        }
-
         pub fn setPixel(self: *Self, x: u32, y: u32, color: u32) void {
             if (x < self.width and y < self.width) {
                 self.buffer[self.width * y + x] = color;
